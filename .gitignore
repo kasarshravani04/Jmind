@@ -1,0 +1,9 @@
+.idea/ 
+*.iml 
+frontend/node_modules/ 
+frontend/dist/ 
+Backend/target/ 
+.env 
+*.env 
+*.log 
+Backend/demo/src/main/resources/application.properties 

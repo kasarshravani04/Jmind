@@ -1,0 +1,17 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# React / Vite
+frontend/node_modules/
+frontend/dist/
+
+# Spring Boot / Maven
+Backend/target/
+
+# Environment files
+.env
+*.env
+
+# Logs
+*.log
