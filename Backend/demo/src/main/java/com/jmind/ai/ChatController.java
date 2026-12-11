@@ -1,5 +1,3 @@
-
-
 package com.jmind.ai;
 
 import org.springframework.ai.chat.client.ChatClient;
@@ -28,18 +26,29 @@ public class ChatController {
 
     @PostMapping
     public String chat(@RequestBody String userMessage) {
-        // 1. Retrieve relevant policy context from VectorStore (RAG)
-        List<Document> similarDocuments = vectorStore.similaritySearch(
-                SearchRequest.builder().query(userMessage).topK(3).build()
-        );
+        // 1. Retrieve relevant policy context from VectorStore (RAG) safely
+        String context = "";
+        try {
+            if (userMessage != null && !userMessage.trim().isEmpty()) {
+                List<Document> similarDocuments = vectorStore.similaritySearch(
+                        SearchRequest.builder().query(userMessage).topK(3).build()
+                );
 
-        String context = similarDocuments.stream()
-                .map(Document::getText)
-                .collect(Collectors.joining("\n"));
+                context = similarDocuments.stream()
+                        .map(Document::getText)
+                        .collect(Collectors.joining("\n"));
+            }
+        } catch (Exception e) {
+            System.err.println("RAG vector search skipped: " + e.getMessage());
+        }
 
-        // 2. Query LLM with both user question and retrieved RAG context
+        // 2. Query LLM with both user question and retrieved RAG context (if available)
+        String systemPrompt = context.isEmpty()
+                ? "You are J-Mind, an AI assistant."
+                : "You are J-Mind, an AI assistant. Answer using the provided context if applicable:\n" + context;
+
         return chatClient.prompt()
-                .system("You are J-Mind, an AI assistant. Answer using the provided context if applicable:\n" + context)
+                .system(systemPrompt)
                 .user(userMessage)
                 .call()
                 .content();
