@@ -1,4 +1,5 @@
 import { useState } from 'react';
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
 
 export default function AuthPage({ onAuthSuccess, onBack }) {
     const [isLogin, setIsLogin] = useState(true);
@@ -11,7 +12,7 @@ export default function AuthPage({ onAuthSuccess, onBack }) {
         const endpoint = isLogin ? '/api/auth/login' : '/api/auth/signup';
 
         try {
-            const res = await fetch(`http://localhost:8080${endpoint}`, {
+            const res = await fetch(`${API_URL}${endpoint}`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(formData)

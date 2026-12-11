@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
 
 export default function ChatPage({ user, onLogout }) {
     const [messages, setMessages] = useState([]);
@@ -20,7 +21,7 @@ export default function ChatPage({ user, onLogout }) {
         setLoading(true);
 
         try {
-            const response = await fetch('http://localhost:8080/api/chat', {
+            const response = await fetch(`${API_URL}/api/chat`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'text/plain' },
                 body: userMessage,
